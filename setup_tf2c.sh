@@ -144,6 +144,70 @@ EOF
     echo "=== Library symlinks fixed successfully ==="
 }
 
+# Install MetaMod:Source and SourceMod
+install_metamod_sourcemod() {
+    if [ -z "${SERVER_USER}" ]; then
+        echo "Internal error: SERVER_USER is not set." >&2
+        exit 1
+    fi
+
+    local classified_dir="/home/${SERVER_USER}/classified"
+    local tf2classified_dir="${classified_dir}/tf2classified"
+
+    # Check if classified directory exists
+    if [ ! -d "${classified_dir}" ]; then
+        echo "Error: Classified server directory '${classified_dir}' not found." >&2
+        return 1
+    fi
+
+    # Ask if user wants to install MetaMod and SourceMod
+    local install_choice
+    read -rp "Do you want to install MetaMod:Source and SourceMod? (y/n) [n]: " install_choice
+    install_choice=${install_choice:-n}
+
+    case "${install_choice}" in
+        [Yy]|[Yy][Ee][Ss])
+            echo "=== Installing MetaMod:Source and SourceMod ==="
+            ;;
+        *)
+            echo "Skipping MetaMod:Source and SourceMod installation."
+            return 0
+            ;;
+    esac
+
+    # Create tf2classified directory if it doesn't exist
+    runuser -u "${SERVER_USER}" -- mkdir -p "${tf2classified_dir}/addons"
+    runuser -u "${SERVER_USER}" -- mkdir -p "${tf2classified_dir}/cfg"
+
+    # Install MetaMod:Source
+    echo "Installing MetaMod:Source 1.12.0-git1219..."
+    runuser -u "${SERVER_USER}" -- /bin/bash <<EOF
+set -e
+cd /tmp
+wget -q https://mms.alliedmods.net/mmsdrop/1.12/mmsource-1.12.0-git1219-linux.tar.gz
+tar -xzf mmsource-1.12.0-git1219-linux.tar.gz
+cp -r addons/* "${tf2classified_dir}/addons/"
+rm -rf addons mmsource-1.12.0-git1219-linux.tar.gz
+EOF
+
+    echo "MetaMod:Source installed successfully."
+
+    # Install SourceMod
+    echo "Installing SourceMod 1.12.0-git7221..."
+    runuser -u "${SERVER_USER}" -- /bin/bash <<EOF
+set -e
+cd /tmp
+wget -q https://sm.alliedmods.net/smdrop/1.12/sourcemod-1.12.0-git7221-linux.tar.gz
+tar -xzf sourcemod-1.12.0-git7221-linux.tar.gz
+cp -r addons/* "${tf2classified_dir}/addons/"
+cp -r cfg/* "${tf2classified_dir}/cfg/"
+rm -rf addons cfg sourcemod-1.12.0-git7221-linux.tar.gz
+EOF
+
+    echo "SourceMod installed successfully."
+    echo "=== MetaMod:Source and SourceMod installation completed ==="
+}
+
 # Install all required dependencies
 install_dependencies() {
     echo "=== Installing dependencies for TF2 / TF2 Classic server ==="
@@ -221,6 +285,7 @@ main() {
     install_live_tf2_server
     install_tf2c_server
     fix_libraries
+    install_metamod_sourcemod
 
     echo ""
     echo "=== Installation completed successfully ==="
