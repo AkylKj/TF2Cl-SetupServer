@@ -37,23 +37,29 @@ I used a VPS, the choice of where and how to buy it is up to you :> (I'm not goi
 
 ## How to use?
 
-### 1. Upload the script to VPS
+### 1. Clone the repository on VPS
 
-Copy the `setup_tf2c.sh` file to your VPS. For example, via `scp`:
+Connect to your VPS and clone the repository:
 
 ```bash
-scp setup_tf2c.sh user@your-vps-ip:/home/user/
+git clone https://github.com/AkylKj/TF2Cl-SetupServer.git
+cd TF2Cl-SetupServer
 ```
 
-### 2. Make the script executable
-
-Connect to VPS and run:
+If you don't have git installed, you can install it:
 
 ```bash
+apt update && apt install -y git
+```
+
+Or download the script directly:
+
+```bash
+wget https://raw.githubusercontent.com/AkylKj/TF2Cl-SetupServer/main/setup_tf2c.sh
 chmod +x setup_tf2c.sh
 ```
 
-### 3. Run the script
+### 2. Run the script
 
 Run the script with root privileges:
 

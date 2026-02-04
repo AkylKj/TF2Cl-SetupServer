@@ -37,23 +37,29 @@
 - Optional: An SSH/SFTP client if doing remote access/file management
 ## Как использовать?
 
-### 1. Загрузи скрипт на VPS
+### 1. Клонируй репозиторий на VPS
 
-Скопируй файл `setup_tf2c.sh` на свой VPS. Например, через `scp`:
+Подключись к своему VPS и клонируй репозиторий:
 
 ```bash
-scp setup_tf2c.sh user@your-vps-ip:/home/user/
+git clone https://github.com/AkylKj/TF2Cl-SetupServer.git
+cd TF2Cl-SetupServer
 ```
 
-### 2. Сделай скрипт исполняемым
-
-Подключись к VPS и выполни:
+Если у тебя не установлен git, можешь установить его:
 
 ```bash
+apt update && apt install -y git
+```
+
+Или скачай скрипт напрямую:
+
+```bash
+wget https://raw.githubusercontent.com/AkylKj/TF2Cl-SetupServer/main/setup_tf2c.sh
 chmod +x setup_tf2c.sh
 ```
 
-### 3. Запусти скрипт
+### 2. Запусти скрипт
 
 Запусти скрипт с правами root:
 
