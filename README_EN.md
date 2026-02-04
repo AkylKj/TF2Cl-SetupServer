@@ -35,21 +35,16 @@ I used a VPS, the choice of where and how to buy it is up to you :> (I'm not goi
 - Optional: An opened port on your firewall for the server if you want a persistent IP address (see this section on disabling the Steam Datagram Relay)
 - Optional: An SSH/SFTP client if doing remote access/file management
 
-## How to use?
+## How to install?
 
 ### 1. Clone the repository on VPS
 
 Connect to your VPS and clone the repository:
 
 ```bash
+apt update && apt install -y git
 git clone https://github.com/AkylKj/TF2Cl-SetupServer.git
 cd TF2Cl-SetupServer
-```
-
-If you don't have git installed, you can install it:
-
-```bash
-apt update && apt install -y git
 ```
 
 Or download the script directly:
@@ -102,6 +97,17 @@ Do you want to test the server now? (y/n) [n]:
 
 **Important**: If you choose to test, the server will start and run until you stop it by pressing `Ctrl+C`.
 
+### 3. Installing MetaMod:Source and SourceMod
+
+After installing the main components, the script will ask if you want to install plugins:
+
+```
+Do you want to install MetaMod:Source and SourceMod? (y/n) [n]:
+```
+
+- **y** or **yes** - will install MetaMod:Source and SourceMod
+- **n** or just Enter - will skip plugin installation
+
 ## What gets installed?
 
 ### Dependencies
@@ -129,6 +135,10 @@ The script automatically creates necessary symlinks for libraries:
 
 Without these fixes, the server won't start!
 
+### MetaMod:Source and SourceMod (optional)
+
+The script can install **MetaMod:Source** and **SourceMod** - popular plugins for server management and other features, you install them yourself. There's a basic set of basic functions. The script will also ask if you want to install these plugins after installing the main components.
+
 ## Where are the server files located?
 
 After installation, files will be located here:
@@ -152,17 +162,11 @@ cd ~/classified
 
 Replace `<user>` with the username you chose (default is `srcds`).
 
-## Possible issues
-
-### Script requires root
-
-If you see an error "This script must be run as root", run the script with `sudo`:
-
-```bash
-sudo ./setup_tf2c.sh
-```
+Also, all information about commands is available on the official TF2C developers website (See at the beginning)
 
 ---
+
+**The best way to thank is to star the repository and write about errors or your applications :>**
 
 **Good luck with your TF2 Classic server!** 🎮
 

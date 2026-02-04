@@ -35,21 +35,16 @@
 - A minimum of a ten megabit upload speed if you intend on hosting a server over the Internet, more will be needed if you host custom content
 - Optional: An opened port on your firewall for the server if you want a persistent IP address (see this section on disabling the Steam Datagram Relay)
 - Optional: An SSH/SFTP client if doing remote access/file management
-## Как использовать?
+## Как установить?
 
 ### 1. Клонируй репозиторий на VPS
 
 Подключись к своему VPS и клонируй репозиторий:
 
 ```bash
+apt update && apt install -y git
 git clone https://github.com/AkylKj/TF2Cl-SetupServer.git
 cd TF2Cl-SetupServer
-```
-
-Если у тебя не установлен git, можешь установить его:
-
-```bash
-apt update && apt install -y git
 ```
 
 Или скачай скрипт напрямую:
@@ -102,6 +97,17 @@ Do you want to test the server now? (y/n) [n]:
 
 **Важно**: Если выберешь тест, сервер запустится и будет работать до тех пор, пока ты не остановишь его нажатием `Ctrl+C`.
 
+### 3. Установка MetaMod:Source и SourceMod
+
+После установки основных компонентов скрипт спросит, хочешь ли ты установить плагины:
+
+```
+Do you want to install MetaMod:Source and SourceMod? (y/n) [n]:
+```
+
+- **y** или **yes** - установит MetaMod:Source и SourceMod
+- **n** или просто Enter - пропустит установку плагинов
+
 ## Что устанавливается?
 
 ### Зависимости
@@ -129,6 +135,10 @@ Do you want to test the server now? (y/n) [n]:
 
 Без этих исправлений сервер не запустится!
 
+### MetaMod:Source и SourceMod (опционально)
+
+Скрипт может установить **MetaMod:Source** и **SourceMod** - популярные плагины для управления сервером и другими примочками,вы устанавливаете сами.Там базовый набор из базовых функций.Также скрипт спросит, хочешь ли ты установить эти плагины после установки основных компонентов.
+
 ## Где находятся файлы сервера?
 
 После установки файлы будут находиться здесь:
@@ -152,17 +162,13 @@ cd ~/classified
 
 Замени `<пользователь>` на имя пользователя, которое ты выбрал (по умолчанию `srcds`).
 
-## Возможные проблемы
 
-### Скрипт требует root
+Также вся информация по поводу команд есть на оффициальном сайте разработчиков TF2C (Смотрите в начале)
 
-Если видишь ошибку "This script must be run as root", запусти скрипт через `sudo`:
-
-```bash
-sudo ./setup_tf2c.sh
-```
 
 ---
+
+**Самый лучший способ отблагодарить это поставить звёздочку и написать об ошибках или своих приложениях :>**
 
 **Удачи с твоим TF2 Classic сервером!** 🎮
 
