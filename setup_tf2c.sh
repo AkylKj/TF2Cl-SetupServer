@@ -281,6 +281,99 @@ EOF
     echo "=== Server test completed ==="
 }
 
+install_tf2c_tools(){
+    if [ -z "${SERVER_USER}" ]; then
+        echo "Internal error: SERVER_USER is not set." >&2
+        exit 1
+    fi
+
+    local classified_dir="/home/${SERVER_USER}/classified"
+    local tf2classified_dir="${classified_dir}/tf2classified"
+
+    # Check if classified directory exists
+    if [ ! -d "${classified_dir}" ]; then
+        echo "Error: Classified server directory '${classified_dir}' not found." >&2
+        return 1
+    fi
+
+    # Ask if user wants to install tf2c_tools
+    local install_choice
+    read -rp "Do you want to install TF2C_Tools (y/n) [n]: " install_choice
+    install_choice=${install_choice:-n}
+
+    case "${install_choice}" in
+        [Yy]|[Yy][Ee][Ss])
+            echo "=== Installing TF2C Tools (SM-TF2Classic-Tools) ==="
+            ;;
+        *)
+            echo "Skipping TF2C Tools installation."
+            return 0
+            ;;
+    esac
+
+    echo "Working directory for TF2C Tools: ${tf2classified_dir}"
+
+    # Run installation as server user
+    runuser -u "${SERVER_USER}" -- /bin/bash <<EOF
+set -e
+
+mkdir -p "${tf2classified_dir}"
+cd "${tf2classified_dir}"
+
+TOOLS_REPO_URL="https://github.com/tf2classic/SM-TF2Classic-Tools.git"
+TOOLS_ZIP_URL="https://github.com/tf2classic/SM-TF2Classic-Tools/archive/master.zip"
+TOOLS_DIR=""
+
+# Try git first
+if command -v git >/dev/null 2>&1; then
+    echo "Cloning TF2C Tools repository with git..."
+    if [ -d "SM-TF2Classic-Tools" ]; then
+        rm -rf "SM-TF2Classic-Tools"
+    fi
+    git clone "\${TOOLS_REPO_URL}"
+    TOOLS_DIR="SM-TF2Classic-Tools"
+else
+    echo "git not found, downloading TF2C Tools via wget..."
+    rm -f master.zip
+    wget -q "\${TOOLS_ZIP_URL}" -O master.zip
+    rm -rf "SM-TF2Classic-Tools-master"
+    unzip -q master.zip
+    rm -f master.zip
+    TOOLS_DIR="SM-TF2Classic-Tools-master"
+fi
+
+if [ ! -d "\${TOOLS_DIR}" ]; then
+    echo "TF2C Tools directory '\${TOOLS_DIR}' not found after download." >&2
+    exit 1
+fi
+
+cd "\${TOOLS_DIR}"
+
+# Copy sourcemod directory to server addons folder
+if [ -d "sourcemod" ]; then
+    echo "Copying TF2C Tools sourcemod/ to ../addons/..."
+    mkdir -p "${tf2classified_dir}/addons"
+    cp -r sourcemod/ "${tf2classified_dir}/addons/"
+else
+    echo "sourcemod directory not found in TF2C Tools, skipping copy." >&2
+fi
+
+# Disable automatic gamedata updates in core.cfg
+CORE_CFG="${tf2classified_dir}/addons/configs/core.cfg"
+if [ -f "\${CORE_CFG}" ]; then
+    echo "Updating DisableAutoUpdate in \${CORE_CFG}..."
+    sed -i 's/"DisableAutoUpdate"[[:space:]]*"no"/"DisableAutoUpdate" "yes"/' "\${CORE_CFG}" || true
+else
+    echo "Warning: core.cfg not found at \${CORE_CFG}, cannot update DisableAutoUpdate." >&2
+fi
+
+echo "TF2C Tools installation completed."
+EOF
+
+    echo "=== TF2C Tools installed successfully ==="
+}
+
+
 main() {
     check_root
     install_dependencies
@@ -289,6 +382,7 @@ main() {
     install_tf2c_server
     fix_libraries
     install_metamod_sourcemod
+    install_tf2c_tools
 
     echo ""
     echo "=== Installation completed successfully ==="
