@@ -11,7 +11,8 @@ Simple script for automatic installation and configuration of TF2 Classic server
 > I'm still learning how this works, so don't judge too harshly :>
 > 
 > If you have any applications or useful links that can be studied, please send me a Pull Request or Issues
-
+>
+>Also, the latest dev version of sourcemod and metamod is currently installed.
 ## What does this script do?
 
 The script automatically performs all necessary steps to install TF2 Classic server:
