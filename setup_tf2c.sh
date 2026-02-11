@@ -179,29 +179,29 @@ install_metamod_sourcemod() {
     runuser -u "${SERVER_USER}" -- mkdir -p "${tf2classified_dir}/addons"
     runuser -u "${SERVER_USER}" -- mkdir -p "${tf2classified_dir}/cfg"
 
-    # Install MetaMod:Source
-    echo "Installing MetaMod:Source 1.12.0-git1219..."
+    # Install SourceMod
+    echo "Installing SourceMod 1.13 dev version..."
     runuser -u "${SERVER_USER}" -- /bin/bash <<EOF
 set -e
 cd /tmp
-wget -q https://mms.alliedmods.net/mmsdrop/1.12/mmsource-1.12.0-git1219-linux.tar.gz
-tar -xzf mmsource-1.12.0-git1219-linux.tar.gz
+wget -q https://sm.alliedmods.net/smdrop/1.13/sourcemod-1.13.0-git7293-linux.tar.gz
+tar -xzf mmsource-*.tar.gz
 cp -r addons/* "${tf2classified_dir}/addons/"
-rm -rf addons mmsource-1.12.0-git1219-linux.tar.gz
+rm -rf sourcemod-1.13.0-git7293-linux.tar.gz
 EOF
 
     echo "MetaMod:Source installed successfully."
 
-    # Install SourceMod
-    echo "Installing SourceMod 1.12.0-git7221..."
+    # Install metamod
+    echo "Installing MetaMod 2.0 dev version..."
     runuser -u "${SERVER_USER}" -- /bin/bash <<EOF
 set -e
 cd /tmp
-wget -q https://sm.alliedmods.net/smdrop/1.12/sourcemod-1.12.0-git7221-linux.tar.gz
-tar -xzf sourcemod-1.12.0-git7221-linux.tar.gz
+wget -q https://mms.alliedmods.net/mmsdrop/2.0/mmsource-2.0.0-git1384-linux.tar.gz
+tar -xzf sourcemod-*.tar.gz
 cp -r addons/* "${tf2classified_dir}/addons/"
 cp -r cfg/* "${tf2classified_dir}/cfg/"
-rm -rf addons cfg sourcemod-1.12.0-git7221-linux.tar.gz
+rm -rf mmsource-2.0.0-git1384-linux.tar.gz
 EOF
 
     echo "SourceMod installed successfully."
@@ -230,6 +230,9 @@ install_dependencies() {
         lib32z1 libbz2-1.0:i386 lib32gcc-s1 lib32stdc++6 \
         libcurl3-gnutls:i386 libsdl2-2.0-0:i386 \
         wget
+
+    # Install unzip 
+    apt install unzip    
 
     # Install nano (for editing configs)
     apt install -y nano
